@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=576, initial-scale=1.0" />
+    <title>Convo Coach · Dev HUD</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: #121831;
+        --panel-2: #1a2142;
+        --fg: #e7ecff;
+        --muted: #8892b0;
+        --accent: #8ef7b1;
+        --warn: #ffd166;
+        --err: #ff6b6b;
+        --glass-bg: #000;
+        --glass-fg: #8ef7b1;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        min-height: 100vh;
+      }
+      .hud-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .hud-topbar {
+        display: flex; justify-content: space-between; align-items: center;
+        background: var(--panel);
+        padding: 10px 14px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+      .hud-brand {
+        display: flex; align-items: center; gap: 8px;
+        font-weight: 600; letter-spacing: 0.02em;
+      }
+      .hud-dot {
+        width: 10px; height: 10px; border-radius: 50%;
+        background: var(--accent); box-shadow: 0 0 8px var(--accent);
+      }
+      .hud-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 12px; padding: 4px 10px;
+        background: var(--panel-2); border-radius: 999px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .chip[data-status="ok"], .chip[data-status="connected"], .chip[data-status="listening"] {
+        background: rgba(142, 247, 177, 0.15); color: var(--accent);
+      }
+      .chip[data-status="error"] { background: rgba(255, 107, 107, 0.2); color: var(--err); }
+      .chip[data-status="waiting"] { background: rgba(255, 209, 102, 0.15); color: var(--warn); }
+      .chip[data-status="dev-mode"] { background: rgba(255, 209, 102, 0.15); color: var(--warn); }
+      .chip[data-status="them"] { background: rgba(142, 247, 177, 0.15); color: var(--accent); }
+      .chip[data-status="me"] { background: rgba(176, 198, 255, 0.18); color: #b0c6ff; }
+      .chip[data-status="unknown"] { background: var(--panel-2); color: var(--muted); }
+
+      .conf-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .conf-label { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+      .conf-bar {
+        flex: 1; height: 6px; background: var(--panel-2);
+        border-radius: 999px; overflow: hidden;
+      }
+      .conf-fill {
+        height: 100%; width: 0%;
+        background: linear-gradient(90deg, #8ef7b1, #b7ffd0);
+        transition: width 0.2s ease;
+      }
+
+      .hud-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 16px;
+      }
+      @media (max-width: 920px) {
+        .hud-main { grid-template-columns: 1fr; }
+      }
+
+      .glass-wrap {
+        display: flex; flex-direction: column; align-items: center;
+        background: var(--panel); padding: 24px; border-radius: 12px;
+      }
+      .glass {
+        width: 576px; max-width: 100%; height: 288px;
+        background: var(--glass-bg); color: var(--glass-fg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 20px; line-height: 26px;
+        border: 2px solid #243;
+        border-radius: 8px;
+        padding: 0;
+        white-space: pre;
+        overflow: hidden;
+        display: flex; flex-direction: column;
+        text-shadow: 0 0 6px rgba(142, 247, 177, 0.5);
+      }
+      .glass-header {
+        height: 28px; padding: 4px 8px;
+        border-bottom: 1px solid #243;
+        letter-spacing: 0.04em;
+        font-size: 16px; line-height: 20px;
+        color: #b7ffd0;
+      }
+      .glass-body {
+        flex: 1; padding: 4px 8px;
+        font-size: 15px; line-height: 22px;
+        overflow: hidden;
+      }
+      .glass-caption {
+        margin-top: 12px; font-size: 12px; color: var(--muted);
+      }
+
+      .hud-side { display: flex; flex-direction: column; gap: 16px; }
+      .panel {
+        background: var(--panel); padding: 14px; border-radius: 10px;
+      }
+      .panel h3 {
+        margin: 0 0 10px 0;
+        font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .btn-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      }
+      .btn-grid button {
+        background: var(--panel-2); color: var(--fg);
+        border: 1px solid #2a3260; border-radius: 8px;
+        padding: 10px; cursor: pointer; font-size: 13px;
+        transition: transform 0.05s ease, background 0.15s ease;
+      }
+      .btn-grid button:hover { background: #232c58; }
+      .btn-grid button:active { transform: scale(0.97); }
+      .hint {
+        font-size: 12px; color: var(--muted); margin: 10px 0 0 0; line-height: 1.5;
+      }
+      .hint code { background: var(--panel-2); padding: 1px 4px; border-radius: 4px; }
+      .env-box {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px; color: var(--accent);
+        background: var(--panel-2); padding: 10px; border-radius: 6px;
+        white-space: pre; overflow-x: auto;
+      }
+      .log-box {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px; color: var(--muted);
+        background: var(--panel-2); padding: 10px; border-radius: 6px;
+        max-height: 260px; overflow-y: auto;
+        white-space: pre-wrap; word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

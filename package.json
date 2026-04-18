@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "pack": "evenhub pack app.json dist -o convo-coach.ehpk",
+    "qr": "evenhub qr --url"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.10",
+    "even-toolkit": "^1.7.2"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.1.12",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.8"
+  }
+}

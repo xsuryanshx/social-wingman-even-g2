@@ -1,0 +1,21 @@
+{
+  "package_id": "com.suryansh.convocoach",
+  "edition": "202601",
+  "name": "Convo Coach",
+  "version": "1.0.0",
+  "min_app_version": "2.0.0",
+  "min_sdk_version": "0.0.7",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "Capture audio for real-time conversation transcription"
+    },
+    {
+      "name": "network",
+      "desc": "Connect to backend for AI coaching and conversation storage",
+      "whitelist": ["*"]
+    }
+  ],
+  "supported_languages": ["en"]
+}

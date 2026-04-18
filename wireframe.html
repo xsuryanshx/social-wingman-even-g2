@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>G2 Conversation Helper — Wireframes</title>
+<style>
+  body {
+    background: #1a1a1a;
+    font-family: monospace;
+    padding: 32px;
+    color: #aaa;
+  }
+  h2 {
+    color: #555;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 32px 0 8px;
+  }
+  /* Exact G2 display size, greyscale green palette */
+  .display {
+    width: 576px;
+    height: 288px;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    outline: 2px solid #333;
+  }
+  /* Simulate the green tint of the micro-LED */
+  .display::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,180,60,0.07);
+    pointer-events: none;
+  }
+  .container {
+    position: absolute;
+    box-sizing: border-box;
+    color: #00c840;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .border { border: 1px solid #00c840; }
+  .border-dim { border: 1px solid #006020; }
+  .dim { color: #006020; }
+  .bright { color: #80ff80; }
+</style>
+</head>
+<body>
+
+<!-- ─── SCREEN 1: Idle / listening ────────────────────────────────────────── -->
+<h2>Screen 1 — Idle (waiting for context)</h2>
+<div class="display">
+  <!-- Header bar -->
+  <div class="container border-dim" style="left:0;top:0;width:576px;height:32px;padding:6px 10px;">
+    <span class="dim">CONVO COACH              ● listening</span>
+  </div>
+  <!-- Center prompt -->
+  <div class="container" style="left:0;top:80px;width:576px;height:80px;padding:8px 20px;text-align:center;">
+    <span class="dim">Say something or press  ▶  to set topic</span>
+  </div>
+  <!-- Nav hint at bottom -->
+  <div class="container border-dim" style="left:0;top:256px;width:576px;height:32px;padding:6px 10px;">
+    <span class="dim">▶ set topic    ▲▼ scroll    ●● modes</span>
+  </div>
+</div>
+
+<!-- ─── SCREEN 2: Topic set, ready ───────────────────────────────────────── -->
+<h2>Screen 2 — Topic active (salary negotiation)</h2>
+<div class="display">
+  <!-- Header -->
+  <div class="container border" style="left:0;top:0;width:576px;height:28px;padding:5px 10px;">
+    <span class="bright">SALARY NEGOTIATION</span><span class="dim">               ● live</span>
+  </div>
+  <!-- Current move suggestion -->
+  <div class="container border" style="left:0;top:28px;width:576px;height:52px;padding:8px 10px;">
+    <span class="dim">SUGGESTED MOVE</span>
+    <span class="bright">  Anchor high — state a specific number first</span>
+  </div>
+  <!-- Context snippets (3 tips) -->
+  <div class="container" style="left:0;top:80px;width:576px;height:140px;padding:8px 10px;">
+    <span class="dim">─────────────────────────────────────────────────────────────</span>
+    <span>  1  Don't reveal your floor. Let silence work for you.</span>
+    <span class="dim">─────────────────────────────────────────────────────────────</span>
+    <span>  2  Use "I was expecting…" not "I need…"</span>
+    <span class="dim">─────────────────────────────────────────────────────────────</span>
+    <span class="dim">  3  Ask: "Is there flexibility on the base?"</span>
+    <span class="dim">─────────────────────────────────────────────────────────────</span>
+  </div>
+  <!-- Nav -->
+  <div class="container border-dim" style="left:0;top:256px;width:576px;height:32px;padding:6px 10px;">
+    <span class="dim">▲▼ next tip    ▶ next phase    ●● change topic</span>
+  </div>
+</div>
+
+<!-- ─── SCREEN 3: Listening mode (AI heard something) ────────────────────── -->
+<h2>Screen 3 — AI response to what was just said</h2>
+<div class="display">
+  <!-- Header -->
+  <div class="container border" style="left:0;top:0;width:576px;height:28px;padding:5px 10px;">
+    <span class="bright">SALARY NEGOTIATION</span><span class="dim">          ◉ responding</span>
+  </div>
+  <!-- Detected phrase -->
+  <div class="container border-dim" style="left:0;top:28px;width:576px;height:28px;padding:5px 10px;">
+    <span class="dim">HEARD  "we can offer $95k"</span>
+  </div>
+  <!-- AI suggestion -->
+  <div class="container border" style="left:0;top:56px;width:576px;height:76px;padding:8px 10px;">
+    <span class="dim">RESPOND WITH</span>
+    <span class="bright">  "I appreciate the offer. Based on my research
+  and what I bring, I was thinking closer to $115k.
+  Can we explore that?"</span>
+  </div>
+  <!-- Tone indicator -->
+  <div class="container" style="left:0;top:132px;width:192px;height:92px;padding:8px 10px;">
+    <span class="dim">TONE
+</span>
+    <span class="bright">  Calm
+  Firm
+  Curious</span>
+  </div>
+  <!-- Tactic tag -->
+  <div class="container border-dim" style="left:192px;top:132px;width:384px;height:92px;padding:8px 10px;">
+    <span class="dim">TACTIC  counter-anchor
+</span>
+    <span>  State your number, tie it to
+  value, invite dialogue — don't
+  justify or apologize.</span>
+  </div>
+  <!-- Nav -->
+  <div class="container border-dim" style="left:0;top:256px;width:576px;height:32px;padding:6px 10px;">
+    <span class="dim">▶ next tip    ▲ dismiss    ●● change topic</span>
+  </div>
+</div>
+
+<!-- ─── SCREEN 4: Phase tracker ───────────────────────────────────────────── -->
+<h2>Screen 4 — Conversation phase tracker</h2>
+<div class="display">
+  <!-- Header -->
+  <div class="container border" style="left:0;top:0;width:576px;height:28px;padding:5px 10px;">
+    <span class="bright">SALARY NEGOTIATION</span><span class="dim">               ● live</span>
+  </div>
+  <!-- Phase bar -->
+  <div class="container border" style="left:0;top:28px;width:576px;height:36px;padding:8px 10px;">
+    <span class="dim">open  ─────  </span><span class="bright">anchor  </span><span class="dim">─────  counter  ─────  close</span>
+    <span class="dim">                  ▲ you are here</span>
+  </div>
+  <!-- Phase tips -->
+  <div class="container" style="left:0;top:64px;width:576px;height:160px;padding:8px 10px;">
+    <span class="bright">ANCHOR PHASE GOALS</span>
+    <span class="dim">─────────────────────────────────────────────────────────────</span>
+    <span>  ☑  State your number confidently</span>
+    <span>  ☐  Tie number to market data or contribution</span>
+    <span>  ☐  Stay silent after anchoring — let them respond</span>
+    <span class="dim">─────────────────────────────────────────────────────────────</span>
+    <span class="dim">  Next phase: handle their counter-offer</span>
+  </div>
+  <!-- Nav -->
+  <div class="container border-dim" style="left:0;top:256px;width:576px;height:32px;padding:6px 10px;">
+    <span class="dim">▲▼ scroll goals    ▶ advance phase    ●● menu</span>
+  </div>
+</div>
+
+</body>
+</html>
